@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Fraud Preprocessing Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <h1>Credit Card Fraud Analytics Dashboard</h1>
+        </header>
+
+        <div class="grid">
+            <div class="sidebar">
+                <div class="panel">
+                    <h2>Step 1: Data Source Loading</h2>
+                    <div class="dropzone" id="dropzone">
+                        <p id="uploadLabel">Click or Drag raw transaction CSV log here</p>
+                        <input type="file" id="inputRef" accept=".csv" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Step 2: Core ML Transformation</h2>
+                    <button class="btn" id="procBtn" disabled>Execute Clean & Impute Pipeline</button>
+                    <div class="loader" id="loaderRef">Processing Multi-Stage Sklearn Pipelines...</div>
+                    <button class="btn btn-success" id="dlBtn" disabled>Download Documented PDF Report</button>
+                </div>
+
+                <div class="panel">
+                    <h2>Pipeline Strategy Metrics Comparison</h2>
+                    <table>
+                        <thead>
+                            <tr><th>Strategy Profile</th><th>StdDev</th><th>PR-AUC Score</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Median Strategy Baseline</td><td id="m_std">-</td><td id="m_auc">-</td></tr>
+                            <tr><td>Target KNN Imputer Mode</td><td id="k_std">-</td><td id="k_auc">-</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Exploratory Data Analysis Dashboard (Dynamic Visual Report Framework)</h2>
+                <div class="kpi-row">
+                    <div class="kpi">
+                        <div class="kpi-title">BEFORE QUALITY SCORE</div>
+                        <div class="kpi-val text-red" id="q_before">0.00%</div>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-title">POST-PIPELINE SCORE</div>
+                        <div class="kpi-val text-blue" id="q_after">0.00%</div>
+                    </div>
+                </div>
+
+                <h2>Data Discrepancy Matrix</h2>
+                <table>
+                    <thead>
+                        <tr><th>Structural Metric Tracker</th><th>Raw Input State</th><th>Pipeline Managed State</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Total Evaluated Rows</td><td id="raw_rows">-</td><td id="clean_rows">-</td></tr>
+                        <tr><td>Missing Elements (NaN)</td><td id="raw_miss">-</td><td id="clean_miss">-</td></tr>
+                        <tr><td>Gateway Duplicate Storms</td><td id="raw_dup">-</td><td id="clean_dup">-</td></tr>
+                        <tr><td>Max Transaction Value</td><td id="raw_max">-</td><td id="clean_max">-</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="chart-matrix">
+                    <div class="img-card"><h4>Missing Variance Heatmap</h4><img id="p_heat" src="" alt="Awaiting file upload..."></div>
+                    <div class="img-card"><h4>Outlier Tracking Boxplot</h4><img id="p_box" src="" alt="Awaiting file upload..."></div>
+                    <div class="img-card"><h4>Fraud Distribution Densities</h4><img id="p_dist" src="" alt="Awaiting file upload..."></div>
+                    <div class="img-card"><h4>Cross Correlation Matrix</h4><img id="p_corr" src="" alt="Awaiting file upload..."></div>
+                </div>
+
+                <div class="comparison-footer-zone">
+                    <h4>Scaling Operational Transformation (Before vs After Pipeline)</h4>
+                    <img id="p_comp" src="" alt="Awaiting framework model calculation updates...">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
