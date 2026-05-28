@@ -1,0 +1,2 @@
+# CREDIT-CARD-FRAUD-DETECTION-VIA-ADVANCED-DATA-CLEANING-MODULE
+Advanced data preprocessing pipeline for credit card fraud detection. Features Scikit-Learn custom transformers, robust KNN multi-variable imputation, and non-destructive fraud-preserving anomaly filtering. Built with a responsive Flask/Waitress web dashboard that auto-generates analytical data quality reports in high-fidelity PDF format.
